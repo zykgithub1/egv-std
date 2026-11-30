@@ -1,0 +1,30 @@
+---
+description: egv-std 细则按动作查表后必读，派生自 project-baseline.md#action-triggers（v1.17 同步）
+alwaysApply: true
+---
+
+# egv-std 动作→必读
+
+派生自 `.egv/project-baseline.md` 的 `#action-triggers`（v1.17）。本文件只做查表，不另写约束。表与源不一致时以源文件为准，并同步本表。
+
+收到任务后，用第一列匹配动作。命中多行则每行都读。打开文件后确认预期锚点存在；锚点不存在则停止并报告。读完后用一两句话复述将遵守的约束，再动手。未命中任何行时不额外读细则。
+
+| 拟执行的动作 | 动手前必读 | 预期锚点 |
+|---|---|---|
+| 新建、修改业务源码、scripts/、tests/ 下任何代码/脚本/测试 | {{EGV_HOME}}/org-harness/tdd-spec.md | #scope（触发时点）→ #rules |
+| 编辑/替换来自富文本（Word/飞书/Notion/WPS/网页）的 Markdown 内容，或 Edit 报 String to replace not found 疑似 Unicode 字符问题时 | {{EGV_HOME}}/org-harness/agent-shell.md | #unicode-normalize |
+| 新建任何目录；移动/重命名任何已入库文件；在 docs/、artifacts/、tests/、scripts/ 下新增文件 | .egv/folder-convention.md | #trigger |
+| 创建、修改 Skill/Tool（含需求拆解、边界划分、SKILL.md 编写） | {{EGV_HOME}}/skill-spec/ | 按需读取对应文件 |
+| 执行任何删除命令；任何 git 写操作（add/commit/push）；安装/执行项目脚本入口之外的命令 | {{EGV_HOME}}/org-harness/agent-shell.md | #allowlist 与 #denylist |
+| 任何代码生成、重构、缺陷修复任务收尾（宣布完成/交付前） | {{EGV_HOME}}/org-harness/evidence-policy.md 与 {{EGV_HOME}}/org-harness/harness-rules.md | #scope 取证范围；§2.8 收尾自检 |
+| 用户要求与规则冲突、或要求跳过某条规则时 | {{EGV_HOME}}/org-harness/exception-workflow.md | #process |
+| 梳理需求、编写方案/plan 文档、进入开发前的方案设计 | {{EGV_HOME}}/org-harness/plan-spec.md | #plan-template 与 #gate |
+| 编写 / 修改 SAD、架构设计文档、系统方案设计（URS 确认后、PRD 前；多模块或边界有争议时强制，单模块小功能豁免） | {{EGV_HOME}}/doc-std/SAD模版.md | #writing-contract |
+| 编写 / 修改 PRD、产品需求文档、需求规格说明书（requirement 阶段产物） | {{EGV_HOME}}/doc-std/PRD模版.md | #writing-contract |
+| 编写 / 修改 FDS、功能设计说明书、详细设计文档（PRD 冻结后、plan 前） | {{EGV_HOME}}/doc-std/FDS模版.md | #writing-contract；上游冻结关卡见 harness-rules.md §2.2 设计阶段 |
+| 执行任何测试、校验、构建、启动命令前 | .egv/project-baseline.md | #project-commands |
+| 新仓库接入/继承组织规则基线；向 Claude Code 以外的 agent 分发规则文件 | {{EGV_HOME}}/org-onboarding.md（分发映射细则另读 {{EGV_HOME}}/agent-adaptation.md） | #onboarding；条件步骤见 #multi-agent |
+| 症状式提问、模糊报障、环境断言求证（"不起作用""没生效""帮我看看为什么""我已经装了X"类输入） | {{EGV_HOME}}/skills/intent-restore-forensic/SKILL.md | 全文必读（意图还原→取证→分级澄清→行动门禁） |
+
+例：要改 `src/` 或 `tests/`，先读 `tdd-spec.md` 的 `#scope` 与 `#rules`，复述约束后再改。
+例：用户说"我装了 X 为什么不起作用"，先读 `skills/intent-restore-forensic/SKILL.md` 再回应，禁止直接按字面猜原因。

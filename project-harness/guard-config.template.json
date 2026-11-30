@@ -1,0 +1,10 @@
+{
+  "protected_subdirs": [],
+  "project_type": "greenfield",
+  "test": {
+    "command": []
+  },
+  "e2e": {
+    "required": false
+  }
+}
